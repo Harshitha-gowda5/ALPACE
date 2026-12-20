@@ -1,0 +1,636 @@
+{
+  "tenant_id": "entra-tenant-alpace-01+123456789012",
+  "exported_at": "2026-12-20T00:00:00Z",
+  "nodes": [
+    {
+      "id": "group:chain-a",
+      "node_type": "Group",
+      "name": "Nested Chain A",
+      "source_provider": "entra",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": false,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "group:chain-b",
+      "node_type": "Group",
+      "name": "Nested Chain B",
+      "source_provider": "entra",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": true,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "group:cycle-x",
+      "node_type": "Group",
+      "name": "Cycle Group X",
+      "source_provider": "entra",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": false,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "group:cycle-y",
+      "node_type": "Group",
+      "name": "Cycle Group Y",
+      "source_provider": "entra",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": false,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "group:eng-readers",
+      "node_type": "Group",
+      "name": "Engineering Readers",
+      "source_provider": "entra",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": false,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "group:sandbox-devs",
+      "node_type": "Group",
+      "name": "Sandbox Devs",
+      "source_provider": "aws",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": false,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "group:sre-oncall",
+      "node_type": "Group",
+      "name": "SRE Oncall",
+      "source_provider": "aws",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": false,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "oauth:calendar-bot",
+      "node_type": "OAuthApp",
+      "name": "Team Calendar Bot",
+      "source_provider": "entra",
+      "last_used_timestamp": "2026-12-17T00:00:00Z",
+      "usage_count_90d": 84,
+      "is_privileged": false,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "oauth:orphan-hr-sync",
+      "node_type": "OAuthApp",
+      "name": "Orphaned HR Sync",
+      "source_provider": "entra",
+      "last_used_timestamp": "2026-08-22T00:00:00Z",
+      "usage_count_90d": 0,
+      "is_privileged": true,
+      "is_orphaned": true,
+      "owner_active": false,
+      "metadata": {}
+    },
+    {
+      "id": "perm:calendar-read",
+      "node_type": "Permission",
+      "name": "perm:calendar-read",
+      "source_provider": "entra",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": false,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "perm:directory-read-all",
+      "node_type": "Permission",
+      "name": "perm:directory-read-all",
+      "source_provider": "entra",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": false,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "perm:ec2-admin",
+      "node_type": "Permission",
+      "name": "ec2:*",
+      "source_provider": "aws",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": true,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "perm:graph-write-all",
+      "node_type": "Permission",
+      "name": "perm:graph-write-all",
+      "source_provider": "entra",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": true,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "perm:iam-passrole",
+      "node_type": "Permission",
+      "name": "iam:PassRole",
+      "source_provider": "aws",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": false,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "perm:lambda-create",
+      "node_type": "Permission",
+      "name": "lambda:CreateFunction",
+      "source_provider": "aws",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": false,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "perm:s3-get",
+      "node_type": "Permission",
+      "name": "s3:GetObject",
+      "source_provider": "aws",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": false,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "role:aws-admin",
+      "node_type": "Role",
+      "name": "AWSFullAdmin",
+      "source_provider": "aws",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": true,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "role:dormant-admin",
+      "node_type": "Role",
+      "name": "AdministratorAccess",
+      "source_provider": "aws",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": true,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "role:entra-global-admin",
+      "node_type": "Role",
+      "name": "Global Administrator",
+      "source_provider": "entra",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": true,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "role:iam-pass-escalator",
+      "node_type": "Role",
+      "name": "IamPassRoleEscalator",
+      "source_provider": "aws",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": false,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "role:reader",
+      "node_type": "Role",
+      "name": "Reader",
+      "source_provider": "entra",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": false,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "role:s3-readonly",
+      "node_type": "Role",
+      "name": "S3ReadOnlyAccess",
+      "source_provider": "aws",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": false,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "sp:active-metrics",
+      "node_type": "ServicePrincipal",
+      "name": "metrics-collector",
+      "source_provider": "entra",
+      "last_used_timestamp": "2026-12-19T00:00:00Z",
+      "usage_count_90d": 512,
+      "is_privileged": false,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "sp:iam-helper",
+      "node_type": "ServicePrincipal",
+      "name": "automation-iam-helper",
+      "source_provider": "aws",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": false,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {}
+    },
+    {
+      "id": "sp:orphan-ci",
+      "node_type": "ServicePrincipal",
+      "name": "legacy-ci-runner",
+      "source_provider": "entra",
+      "last_used_timestamp": "2026-09-01T00:00:00Z",
+      "usage_count_90d": 0,
+      "is_privileged": true,
+      "is_orphaned": true,
+      "owner_active": false,
+      "metadata": {}
+    },
+    {
+      "id": "user:alice",
+      "node_type": "User",
+      "name": "alice@alpace.io",
+      "source_provider": "entra",
+      "last_used_timestamp": "2026-12-19T00:00:00Z",
+      "usage_count_90d": 118,
+      "is_privileged": false,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {
+        "entra_active": true
+      }
+    },
+    {
+      "id": "user:bob",
+      "node_type": "User",
+      "name": "bob@alpace.io",
+      "source_provider": "entra",
+      "last_used_timestamp": "2026-12-08T00:00:00Z",
+      "usage_count_90d": 9,
+      "is_privileged": false,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {
+        "entra_active": true
+      }
+    },
+    {
+      "id": "user:carol",
+      "node_type": "User",
+      "name": "carol@alpace.io",
+      "source_provider": "entra",
+      "last_used_timestamp": null,
+      "usage_count_90d": 0,
+      "is_privileged": false,
+      "is_orphaned": true,
+      "owner_active": false,
+      "metadata": {
+        "entra_active": false
+      }
+    },
+    {
+      "id": "user:dana",
+      "node_type": "User",
+      "name": "dana.sre",
+      "source_provider": "aws",
+      "last_used_timestamp": "2026-12-18T00:00:00Z",
+      "usage_count_90d": 240,
+      "is_privileged": false,
+      "is_orphaned": false,
+      "owner_active": true,
+      "metadata": {
+        "aws_account_id": "123456789012"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "group:chain-a",
+      "target_id": "group:chain-b",
+      "edge_type": "MEMBER_OF",
+      "source_provider": "entra",
+      "conditions": {
+        "last_used_timestamp": null,
+        "usage_count_90d": 0
+      }
+    },
+    {
+      "source_id": "group:chain-b",
+      "target_id": "role:entra-global-admin",
+      "edge_type": "ASSIGNED_ROLE",
+      "source_provider": "entra",
+      "conditions": {
+        "last_used_timestamp": null,
+        "usage_count_90d": 0
+      }
+    },
+    {
+      "source_id": "group:cycle-x",
+      "target_id": "group:cycle-y",
+      "edge_type": "MEMBER_OF",
+      "source_provider": "entra",
+      "conditions": {
+        "last_used_timestamp": null,
+        "usage_count_90d": 0
+      }
+    },
+    {
+      "source_id": "group:cycle-y",
+      "target_id": "group:cycle-x",
+      "edge_type": "MEMBER_OF",
+      "source_provider": "entra",
+      "conditions": {
+        "last_used_timestamp": null,
+        "usage_count_90d": 0
+      }
+    },
+    {
+      "source_id": "group:eng-readers",
+      "target_id": "role:reader",
+      "edge_type": "ASSIGNED_ROLE",
+      "source_provider": "entra",
+      "conditions": {
+        "last_used_timestamp": null,
+        "usage_count_90d": 0
+      }
+    },
+    {
+      "source_id": "group:sandbox-devs",
+      "target_id": "role:iam-pass-escalator",
+      "edge_type": "ASSIGNED_ROLE",
+      "source_provider": "aws",
+      "conditions": {
+        "last_used_timestamp": null,
+        "usage_count_90d": 0
+      }
+    },
+    {
+      "source_id": "group:sre-oncall",
+      "target_id": "role:s3-readonly",
+      "edge_type": "ASSIGNED_ROLE",
+      "source_provider": "aws",
+      "conditions": {
+        "last_used_timestamp": null,
+        "usage_count_90d": 0
+      }
+    },
+    {
+      "source_id": "oauth:calendar-bot",
+      "target_id": "perm:calendar-read",
+      "edge_type": "HAS_OAUTH_SCOPE",
+      "source_provider": "entra",
+      "conditions": {
+        "last_used_timestamp": "2026-12-17T00:00:00Z",
+        "usage_count_90d": 84
+      }
+    },
+    {
+      "source_id": "oauth:orphan-hr-sync",
+      "target_id": "perm:directory-read-all",
+      "edge_type": "HAS_OAUTH_SCOPE",
+      "source_provider": "entra",
+      "conditions": {
+        "last_used_timestamp": null,
+        "usage_count_90d": 0
+      }
+    },
+    {
+      "source_id": "oauth:orphan-hr-sync",
+      "target_id": "perm:graph-write-all",
+      "edge_type": "HAS_OAUTH_SCOPE",
+      "source_provider": "entra",
+      "conditions": {
+        "last_used_timestamp": "2026-08-22T00:00:00Z",
+        "usage_count_90d": 0
+      }
+    },
+    {
+      "source_id": "role:aws-admin",
+      "target_id": "perm:ec2-admin",
+      "edge_type": "GRANTS_PERMISSION",
+      "source_provider": "aws",
+      "conditions": {
+        "last_used_timestamp": null,
+        "usage_count_90d": 0
+      }
+    },
+    {
+      "source_id": "role:dormant-admin",
+      "target_id": "perm:ec2-admin",
+      "edge_type": "GRANTS_PERMISSION",
+      "source_provider": "aws",
+      "conditions": {
+        "last_used_timestamp": null,
+        "usage_count_90d": 0
+      }
+    },
+    {
+      "source_id": "role:entra-global-admin",
+      "target_id": "perm:graph-write-all",
+      "edge_type": "GRANTS_PERMISSION",
+      "source_provider": "entra",
+      "conditions": {
+        "last_used_timestamp": null,
+        "usage_count_90d": 0
+      }
+    },
+    {
+      "source_id": "role:iam-pass-escalator",
+      "target_id": "role:aws-admin",
+      "edge_type": "CAN_ASSUME",
+      "source_provider": "aws",
+      "conditions": {
+        "requires_mfa": false,
+        "last_used_timestamp": null,
+        "usage_count_90d": 0
+      }
+    },
+    {
+      "source_id": "role:iam-pass-escalator",
+      "target_id": "perm:iam-passrole",
+      "edge_type": "GRANTS_PERMISSION",
+      "source_provider": "aws",
+      "conditions": {
+        "last_used_timestamp": null,
+        "usage_count_90d": 0
+      }
+    },
+    {
+      "source_id": "role:iam-pass-escalator",
+      "target_id": "perm:lambda-create",
+      "edge_type": "GRANTS_PERMISSION",
+      "source_provider": "aws",
+      "conditions": {
+        "last_used_timestamp": null,
+        "usage_count_90d": 0
+      }
+    },
+    {
+      "source_id": "role:reader",
+      "target_id": "perm:calendar-read",
+      "edge_type": "GRANTS_PERMISSION",
+      "source_provider": "entra",
+      "conditions": {
+        "last_used_timestamp": null,
+        "usage_count_90d": 0
+      }
+    },
+    {
+      "source_id": "role:s3-readonly",
+      "target_id": "perm:s3-get",
+      "edge_type": "GRANTS_PERMISSION",
+      "source_provider": "aws",
+      "conditions": {
+        "last_used_timestamp": null,
+        "usage_count_90d": 0
+      }
+    },
+    {
+      "source_id": "sp:active-metrics",
+      "target_id": "role:reader",
+      "edge_type": "ASSIGNED_ROLE",
+      "source_provider": "entra",
+      "conditions": {
+        "last_used_timestamp": "2026-12-19T00:00:00Z",
+        "usage_count_90d": 512
+      }
+    },
+    {
+      "source_id": "sp:iam-helper",
+      "target_id": "role:aws-admin",
+      "edge_type": "CAN_ASSUME",
+      "source_provider": "aws",
+      "conditions": {
+        "external_id_present": true,
+        "last_used_timestamp": null,
+        "usage_count_90d": 0
+      }
+    },
+    {
+      "source_id": "sp:orphan-ci",
+      "target_id": "role:entra-global-admin",
+      "edge_type": "ASSIGNED_ROLE",
+      "source_provider": "entra",
+      "conditions": {
+        "last_used_timestamp": "2026-09-01T00:00:00Z",
+        "usage_count_90d": 0
+      }
+    },
+    {
+      "source_id": "user:alice",
+      "target_id": "group:eng-readers",
+      "edge_type": "MEMBER_OF",
+      "source_provider": "entra",
+      "conditions": {
+        "last_used_timestamp": "2026-12-19T00:00:00Z",
+        "usage_count_90d": 118
+      }
+    },
+    {
+      "source_id": "user:bob",
+      "target_id": "group:chain-a",
+      "edge_type": "MEMBER_OF",
+      "source_provider": "entra",
+      "conditions": {
+        "last_used_timestamp": "2026-12-08T00:00:00Z",
+        "usage_count_90d": 9
+      }
+    },
+    {
+      "source_id": "user:bob",
+      "target_id": "group:sandbox-devs",
+      "edge_type": "MEMBER_OF",
+      "source_provider": "aws",
+      "conditions": {
+        "last_used_timestamp": "2026-12-08T00:00:00Z",
+        "usage_count_90d": 9
+      }
+    },
+    {
+      "source_id": "user:carol",
+      "target_id": "group:cycle-x",
+      "edge_type": "MEMBER_OF",
+      "source_provider": "entra",
+      "conditions": {
+        "last_used_timestamp": null,
+        "usage_count_90d": 0
+      }
+    },
+    {
+      "source_id": "user:dana",
+      "target_id": "role:dormant-admin",
+      "edge_type": "ASSIGNED_ROLE",
+      "source_provider": "aws",
+      "conditions": {
+        "last_used_timestamp": "2026-12-18T00:00:00Z",
+        "usage_count_90d": 240
+      }
+    },
+    {
+      "source_id": "user:dana",
+      "target_id": "group:sre-oncall",
+      "edge_type": "MEMBER_OF",
+      "source_provider": "aws",
+      "conditions": {
+        "last_used_timestamp": "2026-12-18T00:00:00Z",
+        "usage_count_90d": 240
+      }
+    }
+  ]
+}

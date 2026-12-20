@@ -147,6 +147,7 @@ def _validate_edge_endpoints(src: NodeType, dst: NodeType, edge_type: EdgeType) 
             (NodeType.GROUP, NodeType.ROLE),
             (NodeType.SERVICE_PRINCIPAL, NodeType.ROLE),
             (NodeType.OAUTH_APP, NodeType.ROLE),
+            (NodeType.ROLE, NodeType.ROLE),
         },
         EdgeType.HAS_OAUTH_SCOPE: {
             (NodeType.OAUTH_APP, NodeType.PERMISSION),
@@ -257,3 +258,4 @@ def _self_test() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(_self_test())
+
