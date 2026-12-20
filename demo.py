@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import argparse
 import json
@@ -27,7 +27,7 @@ def main() -> None:
     plan, diff, _ = build_remediation_plan(normalized, scores, threshold=args.threshold)
 
     summary = metrics.get("summary", {})
-    print("=== ALPACA Pipeline Summary ===")
+    print("=== ALPACE Pipeline Summary ===")
     print(f"Tenant:             {normalized.get('tenant_id', 'unknown')}")
     print(f"Nodes / Edges:      {graph.number_of_nodes()} / {graph.number_of_edges()}")
     print(f"Cycles detected:    {summary.get('cycle_count', len(metrics.get('group_cycles', [])))}")

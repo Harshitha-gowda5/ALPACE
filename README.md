@@ -1,4 +1,4 @@
-﻿# ALPACA - Cloud Entitlement Analyzer & Privilege Creep Remediation
+# ALPACE - Cloud Entitlement Analyzer & Privilege Creep Remediation
 
 ALPACE analyzes cross-cloud identity and entitlement graphs across Microsoft Entra ID (entra) and AWS IAM Identity Center (aws), detects privilege creep and escalation paths, computes explainable 0-100 risk scores, plans remediations with dry-run diffs, logs immutable audit events, and supports deterministic rollbacks.
 
@@ -39,4 +39,4 @@ Run with custom threshold and seed:
     python demo.py --threshold 80 --seed 42
 
 Rollback usage:
-    python -c "from pathlib import Path; from rollback import apply_rollback; apply_rollback(Path('audit/rollback_bundle.json'), Path('data/post_remediation_tenant.json'))"
+    python -c "from pathlib import Path; from rollback import apply_rollback; apply_rollback(Path('data/rollback_bundle.json'), Path('data/post_remediation_tenant.json'))"
