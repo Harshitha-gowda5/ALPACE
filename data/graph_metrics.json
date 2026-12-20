@@ -1,0 +1,352 @@
+{
+  "tenant_id": "entra-tenant-alpace-01+123456789012",
+  "exported_at": "2026-12-20T00:00:00Z",
+  "metrics": {
+    "node_count": 29,
+    "edge_count": 27,
+    "identity_count": 9,
+    "privileged_target_count": 5,
+    "escalation_path_count": 9,
+    "group_cycle_count": 1,
+    "nested_group_chain_count": 2
+  },
+  "degree_centrality": {
+    "group:chain-a": 0.0714,
+    "group:chain-b": 0.0714,
+    "group:cycle-x": 0.1071,
+    "group:cycle-y": 0.0714,
+    "group:eng-readers": 0.0714,
+    "group:sandbox-devs": 0.0714,
+    "group:sre-oncall": 0.0714,
+    "oauth:calendar-bot": 0.0357,
+    "oauth:orphan-hr-sync": 0.0714,
+    "perm:calendar-read": 0.0714,
+    "perm:directory-read-all": 0.0357,
+    "perm:ec2-admin": 0.0714,
+    "perm:graph-write-all": 0.0714,
+    "perm:iam-passrole": 0.0357,
+    "perm:lambda-create": 0.0357,
+    "perm:s3-get": 0.0357,
+    "role:aws-admin": 0.1071,
+    "role:dormant-admin": 0.0714,
+    "role:entra-global-admin": 0.1071,
+    "role:iam-pass-escalator": 0.1429,
+    "role:reader": 0.1071,
+    "role:s3-readonly": 0.0714,
+    "sp:active-metrics": 0.0357,
+    "sp:iam-helper": 0.0357,
+    "sp:orphan-ci": 0.0357,
+    "user:alice": 0.0357,
+    "user:bob": 0.0714,
+    "user:carol": 0.0357,
+    "user:dana": 0.0714
+  },
+  "in_degree_centrality": {
+    "group:chain-a": 0.0357,
+    "group:chain-b": 0.0357,
+    "group:cycle-x": 0.0714,
+    "group:cycle-y": 0.0357,
+    "group:eng-readers": 0.0357,
+    "group:sandbox-devs": 0.0357,
+    "group:sre-oncall": 0.0357,
+    "oauth:calendar-bot": 0.0,
+    "oauth:orphan-hr-sync": 0.0,
+    "perm:calendar-read": 0.0714,
+    "perm:directory-read-all": 0.0357,
+    "perm:ec2-admin": 0.0714,
+    "perm:graph-write-all": 0.0714,
+    "perm:iam-passrole": 0.0357,
+    "perm:lambda-create": 0.0357,
+    "perm:s3-get": 0.0357,
+    "role:aws-admin": 0.0714,
+    "role:dormant-admin": 0.0357,
+    "role:entra-global-admin": 0.0714,
+    "role:iam-pass-escalator": 0.0357,
+    "role:reader": 0.0714,
+    "role:s3-readonly": 0.0357,
+    "sp:active-metrics": 0.0,
+    "sp:iam-helper": 0.0,
+    "sp:orphan-ci": 0.0,
+    "user:alice": 0.0,
+    "user:bob": 0.0,
+    "user:carol": 0.0,
+    "user:dana": 0.0
+  },
+  "out_degree_centrality": {
+    "group:chain-a": 0.0357,
+    "group:chain-b": 0.0357,
+    "group:cycle-x": 0.0357,
+    "group:cycle-y": 0.0357,
+    "group:eng-readers": 0.0357,
+    "group:sandbox-devs": 0.0357,
+    "group:sre-oncall": 0.0357,
+    "oauth:calendar-bot": 0.0357,
+    "oauth:orphan-hr-sync": 0.0714,
+    "perm:calendar-read": 0.0,
+    "perm:directory-read-all": 0.0,
+    "perm:ec2-admin": 0.0,
+    "perm:graph-write-all": 0.0,
+    "perm:iam-passrole": 0.0,
+    "perm:lambda-create": 0.0,
+    "perm:s3-get": 0.0,
+    "role:aws-admin": 0.0357,
+    "role:dormant-admin": 0.0357,
+    "role:entra-global-admin": 0.0357,
+    "role:iam-pass-escalator": 0.1071,
+    "role:reader": 0.0357,
+    "role:s3-readonly": 0.0357,
+    "sp:active-metrics": 0.0357,
+    "sp:iam-helper": 0.0357,
+    "sp:orphan-ci": 0.0357,
+    "user:alice": 0.0357,
+    "user:bob": 0.0714,
+    "user:carol": 0.0357,
+    "user:dana": 0.0714
+  },
+  "nested_group_chains": [
+    [
+      "user:bob",
+      "group:chain-a",
+      "group:chain-b"
+    ],
+    [
+      "user:carol",
+      "group:cycle-x",
+      "group:cycle-y"
+    ]
+  ],
+  "group_cycles": [
+    [
+      "group:cycle-y",
+      "group:cycle-x",
+      "group:cycle-y"
+    ]
+  ],
+  "reachability_to_privileged": {
+    "oauth:calendar-bot": {},
+    "oauth:orphan-hr-sync": {
+      "perm:graph-write-all": [
+        "oauth:orphan-hr-sync",
+        "perm:graph-write-all"
+      ]
+    },
+    "sp:active-metrics": {},
+    "sp:iam-helper": {
+      "perm:ec2-admin": [
+        "sp:iam-helper",
+        "role:aws-admin",
+        "perm:ec2-admin"
+      ],
+      "role:aws-admin": [
+        "sp:iam-helper",
+        "role:aws-admin"
+      ]
+    },
+    "sp:orphan-ci": {
+      "perm:graph-write-all": [
+        "sp:orphan-ci",
+        "role:entra-global-admin",
+        "perm:graph-write-all"
+      ],
+      "role:entra-global-admin": [
+        "sp:orphan-ci",
+        "role:entra-global-admin"
+      ]
+    },
+    "user:alice": {},
+    "user:bob": {
+      "perm:ec2-admin": [
+        "user:bob",
+        "group:sandbox-devs",
+        "role:iam-pass-escalator",
+        "role:aws-admin",
+        "perm:ec2-admin"
+      ],
+      "perm:graph-write-all": [
+        "user:bob",
+        "group:chain-a",
+        "group:chain-b",
+        "role:entra-global-admin",
+        "perm:graph-write-all"
+      ],
+      "role:aws-admin": [
+        "user:bob",
+        "group:sandbox-devs",
+        "role:iam-pass-escalator",
+        "role:aws-admin"
+      ],
+      "role:entra-global-admin": [
+        "user:bob",
+        "group:chain-a",
+        "group:chain-b",
+        "role:entra-global-admin"
+      ]
+    },
+    "user:carol": {},
+    "user:dana": {
+      "perm:ec2-admin": [
+        "user:dana",
+        "role:dormant-admin",
+        "perm:ec2-admin"
+      ],
+      "role:dormant-admin": [
+        "user:dana",
+        "role:dormant-admin"
+      ]
+    }
+  },
+  "escalation_paths": [
+    {
+      "source_id": "oauth:orphan-hr-sync",
+      "source_type": "OAuthApp",
+      "target_id": "perm:graph-write-all",
+      "target_type": "Permission",
+      "hops": 1,
+      "edge_types": [
+        "HAS_OAUTH_SCOPE"
+      ],
+      "shortest_path": [
+        "oauth:orphan-hr-sync",
+        "perm:graph-write-all"
+      ]
+    },
+    {
+      "source_id": "sp:iam-helper",
+      "source_type": "ServicePrincipal",
+      "target_id": "perm:ec2-admin",
+      "target_type": "Permission",
+      "hops": 2,
+      "edge_types": [
+        "CAN_ASSUME",
+        "GRANTS_PERMISSION"
+      ],
+      "shortest_path": [
+        "sp:iam-helper",
+        "role:aws-admin",
+        "perm:ec2-admin"
+      ]
+    },
+    {
+      "source_id": "sp:iam-helper",
+      "source_type": "ServicePrincipal",
+      "target_id": "role:aws-admin",
+      "target_type": "Role",
+      "hops": 1,
+      "edge_types": [
+        "CAN_ASSUME"
+      ],
+      "shortest_path": [
+        "sp:iam-helper",
+        "role:aws-admin"
+      ]
+    },
+    {
+      "source_id": "sp:orphan-ci",
+      "source_type": "ServicePrincipal",
+      "target_id": "perm:graph-write-all",
+      "target_type": "Permission",
+      "hops": 2,
+      "edge_types": [
+        "ASSIGNED_ROLE",
+        "GRANTS_PERMISSION"
+      ],
+      "shortest_path": [
+        "sp:orphan-ci",
+        "role:entra-global-admin",
+        "perm:graph-write-all"
+      ]
+    },
+    {
+      "source_id": "user:bob",
+      "source_type": "User",
+      "target_id": "perm:ec2-admin",
+      "target_type": "Permission",
+      "hops": 4,
+      "edge_types": [
+        "MEMBER_OF",
+        "ASSIGNED_ROLE",
+        "CAN_ASSUME",
+        "GRANTS_PERMISSION"
+      ],
+      "shortest_path": [
+        "user:bob",
+        "group:sandbox-devs",
+        "role:iam-pass-escalator",
+        "role:aws-admin",
+        "perm:ec2-admin"
+      ]
+    },
+    {
+      "source_id": "user:bob",
+      "source_type": "User",
+      "target_id": "perm:graph-write-all",
+      "target_type": "Permission",
+      "hops": 4,
+      "edge_types": [
+        "MEMBER_OF",
+        "MEMBER_OF",
+        "ASSIGNED_ROLE",
+        "GRANTS_PERMISSION"
+      ],
+      "shortest_path": [
+        "user:bob",
+        "group:chain-a",
+        "group:chain-b",
+        "role:entra-global-admin",
+        "perm:graph-write-all"
+      ]
+    },
+    {
+      "source_id": "user:bob",
+      "source_type": "User",
+      "target_id": "role:aws-admin",
+      "target_type": "Role",
+      "hops": 3,
+      "edge_types": [
+        "MEMBER_OF",
+        "ASSIGNED_ROLE",
+        "CAN_ASSUME"
+      ],
+      "shortest_path": [
+        "user:bob",
+        "group:sandbox-devs",
+        "role:iam-pass-escalator",
+        "role:aws-admin"
+      ]
+    },
+    {
+      "source_id": "user:bob",
+      "source_type": "User",
+      "target_id": "role:entra-global-admin",
+      "target_type": "Role",
+      "hops": 3,
+      "edge_types": [
+        "MEMBER_OF",
+        "MEMBER_OF",
+        "ASSIGNED_ROLE"
+      ],
+      "shortest_path": [
+        "user:bob",
+        "group:chain-a",
+        "group:chain-b",
+        "role:entra-global-admin"
+      ]
+    },
+    {
+      "source_id": "user:dana",
+      "source_type": "User",
+      "target_id": "perm:ec2-admin",
+      "target_type": "Permission",
+      "hops": 2,
+      "edge_types": [
+        "ASSIGNED_ROLE",
+        "GRANTS_PERMISSION"
+      ],
+      "shortest_path": [
+        "user:dana",
+        "role:dormant-admin",
+        "perm:ec2-admin"
+      ]
+    }
+  ]
+}
