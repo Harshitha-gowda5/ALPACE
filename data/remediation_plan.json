@@ -1,0 +1,135 @@
+{
+  "tenant_id": "entra-tenant-alpace-01+123456789012",
+  "generated_at": "2026-12-20T06:07:54.932530+00:00",
+  "risk_threshold": 60,
+  "total_edges_before": 27,
+  "total_edges_after": 22,
+  "actions_count": 5,
+  "actions": [
+    {
+      "action_id": "rem-001",
+      "action_type": "QUARANTINE_IDENTITY_EDGE",
+      "source_id": "oauth:orphan-hr-sync",
+      "target_id": "perm:directory-read-all",
+      "edge_type": "HAS_OAUTH_SCOPE",
+      "risk_score": 90,
+      "severity": "CRITICAL",
+      "reasons": [
+        "dormant_admin",
+        "orphaned_identity",
+        "outlier_creep"
+      ],
+      "before_edge": {
+        "source_id": "oauth:orphan-hr-sync",
+        "target_id": "perm:directory-read-all",
+        "edge_type": "HAS_OAUTH_SCOPE",
+        "source_provider": "entra",
+        "conditions": {
+          "last_used_timestamp": null,
+          "usage_count_90d": 0
+        }
+      },
+      "after_edge": null
+    },
+    {
+      "action_id": "rem-002",
+      "action_type": "QUARANTINE_IDENTITY_EDGE",
+      "source_id": "oauth:orphan-hr-sync",
+      "target_id": "perm:graph-write-all",
+      "edge_type": "HAS_OAUTH_SCOPE",
+      "risk_score": 100,
+      "severity": "CRITICAL",
+      "reasons": [
+        "dormant_admin",
+        "orphaned_identity",
+        "escalation_path"
+      ],
+      "before_edge": {
+        "source_id": "oauth:orphan-hr-sync",
+        "target_id": "perm:graph-write-all",
+        "edge_type": "HAS_OAUTH_SCOPE",
+        "source_provider": "entra",
+        "conditions": {
+          "last_used_timestamp": "2026-08-22T00:00:00Z",
+          "usage_count_90d": 0
+        }
+      },
+      "after_edge": null
+    },
+    {
+      "action_id": "rem-003",
+      "action_type": "REVOKE_ENTITLEMENT_EDGE",
+      "source_id": "role:iam-pass-escalator",
+      "target_id": "role:aws-admin",
+      "edge_type": "CAN_ASSUME",
+      "risk_score": 65,
+      "severity": "HIGH",
+      "reasons": [
+        "dormant_admin",
+        "escalation_path"
+      ],
+      "before_edge": {
+        "source_id": "role:iam-pass-escalator",
+        "target_id": "role:aws-admin",
+        "edge_type": "CAN_ASSUME",
+        "source_provider": "aws",
+        "conditions": {
+          "requires_mfa": false,
+          "last_used_timestamp": null,
+          "usage_count_90d": 0
+        }
+      },
+      "after_edge": null
+    },
+    {
+      "action_id": "rem-004",
+      "action_type": "REVOKE_ENTITLEMENT_EDGE",
+      "source_id": "sp:iam-helper",
+      "target_id": "role:aws-admin",
+      "edge_type": "CAN_ASSUME",
+      "risk_score": 65,
+      "severity": "HIGH",
+      "reasons": [
+        "dormant_admin",
+        "escalation_path"
+      ],
+      "before_edge": {
+        "source_id": "sp:iam-helper",
+        "target_id": "role:aws-admin",
+        "edge_type": "CAN_ASSUME",
+        "source_provider": "aws",
+        "conditions": {
+          "external_id_present": true,
+          "last_used_timestamp": null,
+          "usage_count_90d": 0
+        }
+      },
+      "after_edge": null
+    },
+    {
+      "action_id": "rem-005",
+      "action_type": "QUARANTINE_IDENTITY_EDGE",
+      "source_id": "sp:orphan-ci",
+      "target_id": "role:entra-global-admin",
+      "edge_type": "ASSIGNED_ROLE",
+      "risk_score": 100,
+      "severity": "CRITICAL",
+      "reasons": [
+        "dormant_admin",
+        "orphaned_identity",
+        "escalation_path"
+      ],
+      "before_edge": {
+        "source_id": "sp:orphan-ci",
+        "target_id": "role:entra-global-admin",
+        "edge_type": "ASSIGNED_ROLE",
+        "source_provider": "entra",
+        "conditions": {
+          "last_used_timestamp": "2026-09-01T00:00:00Z",
+          "usage_count_90d": 0
+        }
+      },
+      "after_edge": null
+    }
+  ]
+}

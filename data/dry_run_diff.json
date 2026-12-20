@@ -1,0 +1,37 @@
+{
+  "tenant_id": "entra-tenant-alpace-01+123456789012",
+  "removed_edge_count": 5,
+  "removed_edges": [
+    {
+      "source_id": "oauth:orphan-hr-sync",
+      "target_id": "perm:directory-read-all",
+      "edge_type": "HAS_OAUTH_SCOPE",
+      "source_provider": "entra"
+    },
+    {
+      "source_id": "oauth:orphan-hr-sync",
+      "target_id": "perm:graph-write-all",
+      "edge_type": "HAS_OAUTH_SCOPE",
+      "source_provider": "entra"
+    },
+    {
+      "source_id": "role:iam-pass-escalator",
+      "target_id": "role:aws-admin",
+      "edge_type": "CAN_ASSUME",
+      "source_provider": "aws"
+    },
+    {
+      "source_id": "sp:iam-helper",
+      "target_id": "role:aws-admin",
+      "edge_type": "CAN_ASSUME",
+      "source_provider": "aws"
+    },
+    {
+      "source_id": "sp:orphan-ci",
+      "target_id": "role:entra-global-admin",
+      "edge_type": "ASSIGNED_ROLE",
+      "source_provider": "entra"
+    }
+  ],
+  "retained_edge_count": 22
+}
