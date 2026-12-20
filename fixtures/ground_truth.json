@@ -1,0 +1,72 @@
+{
+  "tenant_id": "tenant-alpace-synthetic-01",
+  "generated_at": "2026-12-20T00:00:00Z",
+  "normal_active_identities": [
+    "user:alice",
+    "user:dana",
+    "sp:active-metrics",
+    "oauth:calendar-bot"
+  ],
+  "dormant_admin_findings": [
+    {
+      "identity_id": "user:dana",
+      "role_id": "role:dormant-admin",
+      "permission_id": "perm:ec2-admin",
+      "usage_count_90d": 0
+    }
+  ],
+  "orphaned_non_human_identities": [
+    {
+      "identity_id": "sp:orphan-ci",
+      "owner_active": false,
+      "broad_permissions": [
+        "perm:graph-write-all"
+      ]
+    },
+    {
+      "identity_id": "oauth:orphan-hr-sync",
+      "owner_active": false,
+      "broad_permissions": [
+        "perm:directory-read-all",
+        "perm:graph-write-all"
+      ]
+    }
+  ],
+  "nested_group_chains": [
+    [
+      "user:bob",
+      "group:chain-a",
+      "group:chain-b",
+      "role:entra-global-admin"
+    ]
+  ],
+  "group_cycles": [
+    [
+      "group:cycle-x",
+      "group:cycle-y",
+      "group:cycle-x"
+    ]
+  ],
+  "escalation_paths": [
+    {
+      "source_id": "user:bob",
+      "path": [
+        "user:bob",
+        "group:sandbox-devs",
+        "role:iam-pass-escalator",
+        "role:aws-admin",
+        "perm:ec2-admin"
+      ],
+      "mechanism": "CAN_ASSUME"
+    },
+    {
+      "source_id": "sp:iam-helper",
+      "path": [
+        "sp:iam-helper",
+        "role:aws-admin",
+        "perm:ec2-admin"
+      ],
+      "mechanism": "CAN_ASSUME"
+    }
+  ]
+}

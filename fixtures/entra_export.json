@@ -1,0 +1,173 @@
+{
+  "provider": "entra",
+  "tenant_id": "entra-tenant-alpace-01",
+  "exported_at": "2026-12-20T00:00:00Z",
+  "users": [
+    {
+      "id": "user:alice",
+      "upn": "alice@alpace.io",
+      "display_name": "Alice Chen",
+      "active": true,
+      "owner_active": true
+    },
+    {
+      "id": "user:bob",
+      "upn": "bob@alpace.io",
+      "display_name": "Bob Patel",
+      "active": true,
+      "owner_active": true
+    },
+    {
+      "id": "user:carol",
+      "upn": "carol@alpace.io",
+      "display_name": "Carol FormerEng",
+      "active": false,
+      "owner_active": false
+    }
+  ],
+  "groups": [
+    {
+      "id": "group:eng-readers",
+      "display_name": "Engineering Readers",
+      "is_privileged": false
+    },
+    {
+      "id": "group:chain-a",
+      "display_name": "Nested Chain A",
+      "is_privileged": false
+    },
+    {
+      "id": "group:chain-b",
+      "display_name": "Nested Chain B",
+      "is_privileged": true
+    },
+    {
+      "id": "group:cycle-x",
+      "display_name": "Cycle Group X",
+      "is_privileged": false
+    },
+    {
+      "id": "group:cycle-y",
+      "display_name": "Cycle Group Y",
+      "is_privileged": false
+    }
+  ],
+  "service_principals": [
+    {
+      "id": "sp:orphan-ci",
+      "name": "legacy-ci-runner",
+      "owner_active": false,
+      "is_privileged": true
+    },
+    {
+      "id": "sp:active-metrics",
+      "name": "metrics-collector",
+      "owner_active": true,
+      "is_privileged": false
+    }
+  ],
+  "oauth_apps": [
+    {
+      "id": "oauth:orphan-hr-sync",
+      "name": "Orphaned HR Sync",
+      "owner_active": false,
+      "is_privileged": true,
+      "scopes": [
+        "perm:directory-read-all",
+        "perm:graph-write-all"
+      ]
+    },
+    {
+      "id": "oauth:calendar-bot",
+      "name": "Team Calendar Bot",
+      "owner_active": true,
+      "is_privileged": false,
+      "scopes": [
+        "perm:calendar-read"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "id": "role:reader",
+      "name": "Reader",
+      "is_privileged": false
+    },
+    {
+      "id": "role:entra-global-admin",
+      "name": "Global Administrator",
+      "is_privileged": true
+    }
+  ],
+  "permissions": [
+    {
+      "id": "perm:calendar-read",
+      "name": "Calendars.Read",
+      "is_privileged": false
+    },
+    {
+      "id": "perm:directory-read-all",
+      "name": "Directory.Read.All",
+      "is_privileged": false
+    },
+    {
+      "id": "perm:graph-write-all",
+      "name": "Directory.ReadWrite.All",
+      "is_privileged": true
+    }
+  ],
+  "memberships": [
+    {
+      "source_id": "user:alice",
+      "target_id": "group:eng-readers"
+    },
+    {
+      "source_id": "user:bob",
+      "target_id": "group:chain-a"
+    },
+    {
+      "source_id": "group:chain-a",
+      "target_id": "group:chain-b"
+    },
+    {
+      "source_id": "user:carol",
+      "target_id": "group:cycle-x"
+    },
+    {
+      "source_id": "group:cycle-x",
+      "target_id": "group:cycle-y"
+    },
+    {
+      "source_id": "group:cycle-y",
+      "target_id": "group:cycle-x"
+    }
+  ],
+  "role_assignments": [
+    {
+      "principal_id": "group:eng-readers",
+      "role_id": "role:reader"
+    },
+    {
+      "principal_id": "group:chain-b",
+      "role_id": "role:entra-global-admin"
+    },
+    {
+      "principal_id": "sp:orphan-ci",
+      "role_id": "role:entra-global-admin"
+    },
+    {
+      "principal_id": "sp:active-metrics",
+      "role_id": "role:reader"
+    }
+  ],
+  "role_permissions": [
+    {
+      "role_id": "role:reader",
+      "permission_id": "perm:calendar-read"
+    },
+    {
+      "role_id": "role:entra-global-admin",
+      "permission_id": "perm:graph-write-all"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "provider": "aws",
+  "account_id": "123456789012",
+  "exported_at": "2026-12-20T00:00:00Z",
+  "users": [
+    {
+      "id": "user:dana",
+      "user_name": "dana.sre",
+      "active": true,
+      "owner_active": true
+    }
+  ],
+  "groups": [
+    {
+      "id": "group:sre-oncall",
+      "name": "SRE Oncall",
+      "is_privileged": false
+    },
+    {
+      "id": "group:sandbox-devs",
+      "name": "Sandbox Devs",
+      "is_privileged": false
+    }
+  ],
+  "service_principals": [
+    {
+      "id": "sp:iam-helper",
+      "name": "automation-iam-helper",
+      "owner_active": true,
+      "is_privileged": false
+    }
+  ],
+  "roles": [
+    {
+      "id": "role:s3-readonly",
+      "name": "S3ReadOnlyAccess",
+      "is_privileged": false
+    },
+    {
+      "id": "role:dormant-admin",
+      "name": "AdministratorAccess",
+      "is_privileged": true
+    },
+    {
+      "id": "role:iam-pass-escalator",
+      "name": "IamPassRoleEscalator",
+      "is_privileged": false
+    },
+    {
+      "id": "role:aws-admin",
+      "name": "AWSFullAdmin",
+      "is_privileged": true
+    }
+  ],
+  "permissions": [
+    {
+      "id": "perm:s3-get",
+      "name": "s3:GetObject",
+      "is_privileged": false
+    },
+    {
+      "id": "perm:iam-passrole",
+      "name": "iam:PassRole",
+      "is_privileged": false
+    },
+    {
+      "id": "perm:lambda-create",
+      "name": "lambda:CreateFunction",
+      "is_privileged": false
+    },
+    {
+      "id": "perm:ec2-admin",
+      "name": "ec2:*",
+      "is_privileged": true
+    }
+  ],
+  "memberships": [
+    {
+      "source_id": "user:dana",
+      "target_id": "group:sre-oncall"
+    },
+    {
+      "source_id": "user:bob",
+      "target_id": "group:sandbox-devs"
+    }
+  ],
+  "role_assignments": [
+    {
+      "principal_id": "group:sre-oncall",
+      "role_id": "role:s3-readonly"
+    },
+    {
+      "principal_id": "user:dana",
+      "role_id": "role:dormant-admin"
+    },
+    {
+      "principal_id": "group:sandbox-devs",
+      "role_id": "role:iam-pass-escalator"
+    }
+  ],
+  "assume_role_chains": [
+    {
+      "source_id": "role:iam-pass-escalator",
+      "target_id": "role:aws-admin",
+      "conditions": {
+        "requires_mfa": false
+      }
+    },
+    {
+      "source_id": "sp:iam-helper",
+      "target_id": "role:aws-admin",
+      "conditions": {
+        "external_id_present": true
+      }
+    }
+  ],
+  "role_permissions": [
+    {
+      "role_id": "role:s3-readonly",
+      "permission_id": "perm:s3-get"
+    },
+    {
+      "role_id": "role:dormant-admin",
+      "permission_id": "perm:ec2-admin"
+    },
+    {
+      "role_id": "role:iam-pass-escalator",
+      "permission_id": "perm:iam-passrole"
+    },
+    {
+      "role_id": "role:iam-pass-escalator",
+      "permission_id": "perm:lambda-create"
+    },
+    {
+      "role_id": "role:aws-admin",
+      "permission_id": "perm:ec2-admin"
+    }
+  ]
+}
