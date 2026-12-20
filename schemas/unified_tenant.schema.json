@@ -1,0 +1,96 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/unified_tenant.schema.json",
+  "title": "UnifiedTenantSnapshot",
+  "type": "object",
+  "required": ["tenant_id", "exported_at", "nodes", "edges"],
+  "additionalProperties": false,
+  "properties": {
+    "tenant_id": { "type": "string", "minLength": 1 },
+    "exported_at": { "type": "string", "format": "date-time" },
+    "nodes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/node" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/edge" }
+    }
+  },
+  "$defs": {
+    "sourceProvider": {
+      "type": "string",
+      "enum": ["entra", "aws"]
+    },
+    "node": {
+      "type": "object",
+      "required": [
+        "id",
+        "node_type",
+        "name",
+        "source_provider",
+        "last_used_timestamp",
+        "usage_count_90d",
+        "is_privileged",
+        "is_orphaned",
+        "owner_active"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(user|group|sp|oauth|role|perm):.+"
+        },
+        "node_type": {
+          "type": "string",
+          "enum": [
+            "User",
+            "Group",
+            "ServicePrincipal",
+            "OAuthApp",
+            "Role",
+            "Permission"
+          ]
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "source_provider": { "$ref": "#/$defs/sourceProvider" },
+        "last_used_timestamp": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "usage_count_90d": { "type": "integer", "minimum": 0 },
+        "is_privileged": { "type": "boolean" },
+        "is_orphaned": { "type": "boolean" },
+        "owner_active": { "type": "boolean" },
+        "metadata": { "type": "object" }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["source_id", "target_id", "edge_type", "source_provider"],
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "pattern": "^(user|group|sp|oauth|role|perm):.+"
+        },
+        "target_id": {
+          "type": "string",
+          "pattern": "^(user|group|sp|oauth|role|perm):.+"
+        },
+        "edge_type": {
+          "type": "string",
+          "enum": [
+            "MEMBER_OF",
+            "ASSIGNED_ROLE",
+            "GRANTS_PERMISSION",
+            "CAN_ASSUME",
+            "HAS_OAUTH_SCOPE"
+          ]
+        },
+        "source_provider": { "$ref": "#/$defs/sourceProvider" },
+        "conditions": { "type": "object" }
+      }
+    }
+  }
+}
