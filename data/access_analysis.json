@@ -1,0 +1,383 @@
+{
+  "tenant_id": "entra-tenant-alpace-01+123456789012",
+  "exported_at": "2026-12-20T00:00:00Z",
+  "effective_permissions": {
+    "oauth:calendar-bot": [
+      "perm:calendar-read"
+    ],
+    "oauth:orphan-hr-sync": [
+      "perm:directory-read-all",
+      "perm:graph-write-all"
+    ],
+    "sp:active-metrics": [
+      "perm:calendar-read"
+    ],
+    "sp:iam-helper": [
+      "perm:ec2-admin"
+    ],
+    "sp:orphan-ci": [
+      "perm:graph-write-all"
+    ],
+    "user:alice": [
+      "perm:calendar-read"
+    ],
+    "user:bob": [
+      "perm:ec2-admin",
+      "perm:graph-write-all",
+      "perm:iam-passrole",
+      "perm:lambda-create"
+    ],
+    "user:carol": [],
+    "user:dana": [
+      "perm:ec2-admin",
+      "perm:s3-get"
+    ]
+  },
+  "community_detection": {
+    "seed": 42,
+    "cluster_count": 3,
+    "identity_to_cluster": {
+      "oauth:orphan-hr-sync": 0,
+      "sp:iam-helper": 0,
+      "sp:orphan-ci": 0,
+      "user:bob": 0,
+      "user:dana": 0,
+      "oauth:calendar-bot": 1,
+      "sp:active-metrics": 1,
+      "user:alice": 1,
+      "user:carol": 2
+    },
+    "clusters": [
+      {
+        "cluster_id": 0,
+        "members": [
+          "oauth:orphan-hr-sync",
+          "sp:iam-helper",
+          "sp:orphan-ci",
+          "user:bob",
+          "user:dana"
+        ],
+        "permission_frequency": {
+          "perm:directory-read-all": 1,
+          "perm:ec2-admin": 3,
+          "perm:graph-write-all": 3,
+          "perm:iam-passrole": 1,
+          "perm:lambda-create": 1,
+          "perm:s3-get": 1
+        }
+      },
+      {
+        "cluster_id": 1,
+        "members": [
+          "oauth:calendar-bot",
+          "sp:active-metrics",
+          "user:alice"
+        ],
+        "permission_frequency": {
+          "perm:calendar-read": 3
+        }
+      },
+      {
+        "cluster_id": 2,
+        "members": [
+          "user:carol"
+        ],
+        "permission_frequency": {}
+      }
+    ],
+    "outlier_permissions": [
+      {
+        "cluster_id": 0,
+        "permission_id": "perm:directory-read-all",
+        "holders": [
+          "oauth:orphan-hr-sync"
+        ],
+        "holder_count": 1,
+        "cluster_size": 5
+      },
+      {
+        "cluster_id": 0,
+        "permission_id": "perm:iam-passrole",
+        "holders": [
+          "user:bob"
+        ],
+        "holder_count": 1,
+        "cluster_size": 5
+      },
+      {
+        "cluster_id": 0,
+        "permission_id": "perm:lambda-create",
+        "holders": [
+          "user:bob"
+        ],
+        "holder_count": 1,
+        "cluster_size": 5
+      },
+      {
+        "cluster_id": 0,
+        "permission_id": "perm:s3-get",
+        "holders": [
+          "user:dana"
+        ],
+        "holder_count": 1,
+        "cluster_size": 5
+      }
+    ]
+  },
+  "formal_concept_analysis": {
+    "objects": [
+      "oauth:calendar-bot",
+      "oauth:orphan-hr-sync",
+      "sp:active-metrics",
+      "sp:iam-helper",
+      "sp:orphan-ci",
+      "user:alice",
+      "user:bob",
+      "user:carol",
+      "user:dana"
+    ],
+    "attributes": [
+      "perm:calendar-read",
+      "perm:directory-read-all",
+      "perm:ec2-admin",
+      "perm:graph-write-all",
+      "perm:iam-passrole",
+      "perm:lambda-create",
+      "perm:s3-get"
+    ],
+    "incidence_matrix": {
+      "oauth:calendar-bot": {
+        "perm:calendar-read": 1,
+        "perm:directory-read-all": 0,
+        "perm:ec2-admin": 0,
+        "perm:graph-write-all": 0,
+        "perm:iam-passrole": 0,
+        "perm:lambda-create": 0,
+        "perm:s3-get": 0
+      },
+      "oauth:orphan-hr-sync": {
+        "perm:calendar-read": 0,
+        "perm:directory-read-all": 1,
+        "perm:ec2-admin": 0,
+        "perm:graph-write-all": 1,
+        "perm:iam-passrole": 0,
+        "perm:lambda-create": 0,
+        "perm:s3-get": 0
+      },
+      "sp:active-metrics": {
+        "perm:calendar-read": 1,
+        "perm:directory-read-all": 0,
+        "perm:ec2-admin": 0,
+        "perm:graph-write-all": 0,
+        "perm:iam-passrole": 0,
+        "perm:lambda-create": 0,
+        "perm:s3-get": 0
+      },
+      "sp:iam-helper": {
+        "perm:calendar-read": 0,
+        "perm:directory-read-all": 0,
+        "perm:ec2-admin": 1,
+        "perm:graph-write-all": 0,
+        "perm:iam-passrole": 0,
+        "perm:lambda-create": 0,
+        "perm:s3-get": 0
+      },
+      "sp:orphan-ci": {
+        "perm:calendar-read": 0,
+        "perm:directory-read-all": 0,
+        "perm:ec2-admin": 0,
+        "perm:graph-write-all": 1,
+        "perm:iam-passrole": 0,
+        "perm:lambda-create": 0,
+        "perm:s3-get": 0
+      },
+      "user:alice": {
+        "perm:calendar-read": 1,
+        "perm:directory-read-all": 0,
+        "perm:ec2-admin": 0,
+        "perm:graph-write-all": 0,
+        "perm:iam-passrole": 0,
+        "perm:lambda-create": 0,
+        "perm:s3-get": 0
+      },
+      "user:bob": {
+        "perm:calendar-read": 0,
+        "perm:directory-read-all": 0,
+        "perm:ec2-admin": 1,
+        "perm:graph-write-all": 1,
+        "perm:iam-passrole": 1,
+        "perm:lambda-create": 1,
+        "perm:s3-get": 0
+      },
+      "user:carol": {
+        "perm:calendar-read": 0,
+        "perm:directory-read-all": 0,
+        "perm:ec2-admin": 0,
+        "perm:graph-write-all": 0,
+        "perm:iam-passrole": 0,
+        "perm:lambda-create": 0,
+        "perm:s3-get": 0
+      },
+      "user:dana": {
+        "perm:calendar-read": 0,
+        "perm:directory-read-all": 0,
+        "perm:ec2-admin": 1,
+        "perm:graph-write-all": 0,
+        "perm:iam-passrole": 0,
+        "perm:lambda-create": 0,
+        "perm:s3-get": 1
+      }
+    },
+    "formal_concept_count": 7,
+    "formal_concepts": [
+      {
+        "concept_id": "c0",
+        "extent": [
+          "oauth:calendar-bot",
+          "oauth:orphan-hr-sync",
+          "sp:active-metrics",
+          "sp:iam-helper",
+          "sp:orphan-ci",
+          "user:alice",
+          "user:bob",
+          "user:carol",
+          "user:dana"
+        ],
+        "intent": []
+      },
+      {
+        "concept_id": "c1",
+        "extent": [
+          "oauth:calendar-bot",
+          "sp:active-metrics",
+          "user:alice"
+        ],
+        "intent": [
+          "perm:calendar-read"
+        ]
+      },
+      {
+        "concept_id": "c2",
+        "extent": [
+          "sp:iam-helper",
+          "user:bob",
+          "user:dana"
+        ],
+        "intent": [
+          "perm:ec2-admin"
+        ]
+      },
+      {
+        "concept_id": "c3",
+        "extent": [
+          "oauth:orphan-hr-sync",
+          "sp:orphan-ci",
+          "user:bob"
+        ],
+        "intent": [
+          "perm:graph-write-all"
+        ]
+      },
+      {
+        "concept_id": "c4",
+        "extent": [
+          "oauth:orphan-hr-sync"
+        ],
+        "intent": [
+          "perm:directory-read-all",
+          "perm:graph-write-all"
+        ]
+      },
+      {
+        "concept_id": "c5",
+        "extent": [
+          "user:dana"
+        ],
+        "intent": [
+          "perm:ec2-admin",
+          "perm:s3-get"
+        ]
+      },
+      {
+        "concept_id": "c6",
+        "extent": [
+          "user:bob"
+        ],
+        "intent": [
+          "perm:ec2-admin",
+          "perm:graph-write-all",
+          "perm:iam-passrole",
+          "perm:lambda-create"
+        ]
+      }
+    ],
+    "redundant_roles": [],
+    "consolidated_role_proposals": [
+      {
+        "concept_id": "c1",
+        "recommended_role_bundle": [
+          "perm:calendar-read"
+        ],
+        "covered_identities": [
+          "oauth:calendar-bot",
+          "sp:active-metrics",
+          "user:alice"
+        ]
+      },
+      {
+        "concept_id": "c2",
+        "recommended_role_bundle": [
+          "perm:ec2-admin"
+        ],
+        "covered_identities": [
+          "sp:iam-helper",
+          "user:bob",
+          "user:dana"
+        ]
+      },
+      {
+        "concept_id": "c3",
+        "recommended_role_bundle": [
+          "perm:graph-write-all"
+        ],
+        "covered_identities": [
+          "oauth:orphan-hr-sync",
+          "sp:orphan-ci",
+          "user:bob"
+        ]
+      },
+      {
+        "concept_id": "c4",
+        "recommended_role_bundle": [
+          "perm:directory-read-all",
+          "perm:graph-write-all"
+        ],
+        "covered_identities": [
+          "oauth:orphan-hr-sync"
+        ]
+      },
+      {
+        "concept_id": "c5",
+        "recommended_role_bundle": [
+          "perm:ec2-admin",
+          "perm:s3-get"
+        ],
+        "covered_identities": [
+          "user:dana"
+        ]
+      },
+      {
+        "concept_id": "c6",
+        "recommended_role_bundle": [
+          "perm:ec2-admin",
+          "perm:graph-write-all",
+          "perm:iam-passrole",
+          "perm:lambda-create"
+        ],
+        "covered_identities": [
+          "user:bob"
+        ]
+      }
+    ]
+  }
+}
