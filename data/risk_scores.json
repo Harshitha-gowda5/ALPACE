@@ -1,0 +1,500 @@
+{
+  "tenant_id": "entra-tenant-alpace-01+123456789012",
+  "exported_at": "2026-12-20T00:00:00Z",
+  "summary": {
+    "identities_scored": 9,
+    "high_risk_identities": 2,
+    "edges_scored": 27,
+    "high_risk_edges": 5
+  },
+  "identity_scores": [
+    {
+      "identity_id": "oauth:orphan-hr-sync",
+      "node_type": "OAuthApp",
+      "cluster_id": 0,
+      "usage_count_90d": 0,
+      "owner_active": false,
+      "risk_score": 100,
+      "severity": "CRITICAL",
+      "reasons": [
+        "dormant_admin",
+        "orphaned_identity",
+        "outlier_creep",
+        "escalation_path"
+      ],
+      "outlier_permissions": [
+        "perm:directory-read-all"
+      ],
+      "escalation_targets": [
+        "perm:graph-write-all"
+      ],
+      "effective_permission_count": 2
+    },
+    {
+      "identity_id": "sp:orphan-ci",
+      "node_type": "ServicePrincipal",
+      "cluster_id": 0,
+      "usage_count_90d": 0,
+      "owner_active": false,
+      "risk_score": 100,
+      "severity": "CRITICAL",
+      "reasons": [
+        "dormant_admin",
+        "orphaned_identity",
+        "escalation_path"
+      ],
+      "outlier_permissions": [],
+      "escalation_targets": [
+        "perm:graph-write-all"
+      ],
+      "effective_permission_count": 1
+    },
+    {
+      "identity_id": "user:bob",
+      "node_type": "User",
+      "cluster_id": 0,
+      "usage_count_90d": 9,
+      "owner_active": true,
+      "risk_score": 45,
+      "severity": "MEDIUM",
+      "reasons": [
+        "outlier_creep",
+        "escalation_path"
+      ],
+      "outlier_permissions": [
+        "perm:iam-passrole",
+        "perm:lambda-create"
+      ],
+      "escalation_targets": [
+        "perm:ec2-admin",
+        "perm:graph-write-all",
+        "role:aws-admin",
+        "role:entra-global-admin"
+      ],
+      "effective_permission_count": 4
+    },
+    {
+      "identity_id": "user:dana",
+      "node_type": "User",
+      "cluster_id": 0,
+      "usage_count_90d": 240,
+      "owner_active": true,
+      "risk_score": 45,
+      "severity": "MEDIUM",
+      "reasons": [
+        "outlier_creep",
+        "escalation_path"
+      ],
+      "outlier_permissions": [
+        "perm:s3-get"
+      ],
+      "escalation_targets": [
+        "perm:ec2-admin"
+      ],
+      "effective_permission_count": 2
+    },
+    {
+      "identity_id": "sp:iam-helper",
+      "node_type": "ServicePrincipal",
+      "cluster_id": 0,
+      "usage_count_90d": 0,
+      "owner_active": true,
+      "risk_score": 30,
+      "severity": "MEDIUM",
+      "reasons": [
+        "escalation_path"
+      ],
+      "outlier_permissions": [],
+      "escalation_targets": [
+        "perm:ec2-admin",
+        "role:aws-admin"
+      ],
+      "effective_permission_count": 1
+    },
+    {
+      "identity_id": "oauth:calendar-bot",
+      "node_type": "OAuthApp",
+      "cluster_id": 1,
+      "usage_count_90d": 84,
+      "owner_active": true,
+      "risk_score": 0,
+      "severity": "LOW",
+      "reasons": [],
+      "outlier_permissions": [],
+      "escalation_targets": [],
+      "effective_permission_count": 1
+    },
+    {
+      "identity_id": "sp:active-metrics",
+      "node_type": "ServicePrincipal",
+      "cluster_id": 1,
+      "usage_count_90d": 512,
+      "owner_active": true,
+      "risk_score": 0,
+      "severity": "LOW",
+      "reasons": [],
+      "outlier_permissions": [],
+      "escalation_targets": [],
+      "effective_permission_count": 1
+    },
+    {
+      "identity_id": "user:alice",
+      "node_type": "User",
+      "cluster_id": 1,
+      "usage_count_90d": 118,
+      "owner_active": true,
+      "risk_score": 0,
+      "severity": "LOW",
+      "reasons": [],
+      "outlier_permissions": [],
+      "escalation_targets": [],
+      "effective_permission_count": 1
+    },
+    {
+      "identity_id": "user:carol",
+      "node_type": "User",
+      "cluster_id": 2,
+      "usage_count_90d": 0,
+      "owner_active": false,
+      "risk_score": 0,
+      "severity": "LOW",
+      "reasons": [],
+      "outlier_permissions": [],
+      "escalation_targets": [],
+      "effective_permission_count": 0
+    }
+  ],
+  "edge_scores": [
+    {
+      "source_id": "oauth:orphan-hr-sync",
+      "target_id": "perm:graph-write-all",
+      "edge_type": "HAS_OAUTH_SCOPE",
+      "source_provider": "entra",
+      "usage_count_90d": 0,
+      "active_verified": false,
+      "risk_score": 100,
+      "severity": "CRITICAL",
+      "reasons": [
+        "dormant_admin",
+        "orphaned_identity",
+        "escalation_path"
+      ]
+    },
+    {
+      "source_id": "sp:orphan-ci",
+      "target_id": "role:entra-global-admin",
+      "edge_type": "ASSIGNED_ROLE",
+      "source_provider": "entra",
+      "usage_count_90d": 0,
+      "active_verified": false,
+      "risk_score": 100,
+      "severity": "CRITICAL",
+      "reasons": [
+        "dormant_admin",
+        "orphaned_identity",
+        "escalation_path"
+      ]
+    },
+    {
+      "source_id": "oauth:orphan-hr-sync",
+      "target_id": "perm:directory-read-all",
+      "edge_type": "HAS_OAUTH_SCOPE",
+      "source_provider": "entra",
+      "usage_count_90d": 0,
+      "active_verified": false,
+      "risk_score": 90,
+      "severity": "CRITICAL",
+      "reasons": [
+        "dormant_admin",
+        "orphaned_identity",
+        "outlier_creep"
+      ]
+    },
+    {
+      "source_id": "role:iam-pass-escalator",
+      "target_id": "role:aws-admin",
+      "edge_type": "CAN_ASSUME",
+      "source_provider": "aws",
+      "usage_count_90d": 0,
+      "active_verified": false,
+      "risk_score": 65,
+      "severity": "HIGH",
+      "reasons": [
+        "dormant_admin",
+        "escalation_path"
+      ]
+    },
+    {
+      "source_id": "sp:iam-helper",
+      "target_id": "role:aws-admin",
+      "edge_type": "CAN_ASSUME",
+      "source_provider": "aws",
+      "usage_count_90d": 0,
+      "active_verified": false,
+      "risk_score": 65,
+      "severity": "HIGH",
+      "reasons": [
+        "dormant_admin",
+        "escalation_path"
+      ]
+    },
+    {
+      "source_id": "group:chain-a",
+      "target_id": "group:chain-b",
+      "edge_type": "MEMBER_OF",
+      "source_provider": "entra",
+      "usage_count_90d": 0,
+      "active_verified": false,
+      "risk_score": 35,
+      "severity": "MEDIUM",
+      "reasons": [
+        "dormant_admin"
+      ]
+    },
+    {
+      "source_id": "group:chain-b",
+      "target_id": "role:entra-global-admin",
+      "edge_type": "ASSIGNED_ROLE",
+      "source_provider": "entra",
+      "usage_count_90d": 0,
+      "active_verified": false,
+      "risk_score": 35,
+      "severity": "MEDIUM",
+      "reasons": [
+        "dormant_admin"
+      ]
+    },
+    {
+      "source_id": "role:aws-admin",
+      "target_id": "perm:ec2-admin",
+      "edge_type": "GRANTS_PERMISSION",
+      "source_provider": "aws",
+      "usage_count_90d": 0,
+      "active_verified": false,
+      "risk_score": 35,
+      "severity": "MEDIUM",
+      "reasons": [
+        "dormant_admin"
+      ]
+    },
+    {
+      "source_id": "role:dormant-admin",
+      "target_id": "perm:ec2-admin",
+      "edge_type": "GRANTS_PERMISSION",
+      "source_provider": "aws",
+      "usage_count_90d": 0,
+      "active_verified": false,
+      "risk_score": 35,
+      "severity": "MEDIUM",
+      "reasons": [
+        "dormant_admin"
+      ]
+    },
+    {
+      "source_id": "role:entra-global-admin",
+      "target_id": "perm:graph-write-all",
+      "edge_type": "GRANTS_PERMISSION",
+      "source_provider": "entra",
+      "usage_count_90d": 0,
+      "active_verified": false,
+      "risk_score": 35,
+      "severity": "MEDIUM",
+      "reasons": [
+        "dormant_admin"
+      ]
+    },
+    {
+      "source_id": "user:bob",
+      "target_id": "group:chain-a",
+      "edge_type": "MEMBER_OF",
+      "source_provider": "entra",
+      "usage_count_90d": 9,
+      "active_verified": true,
+      "risk_score": 30,
+      "severity": "MEDIUM",
+      "reasons": [
+        "escalation_path"
+      ]
+    },
+    {
+      "source_id": "user:bob",
+      "target_id": "group:sandbox-devs",
+      "edge_type": "MEMBER_OF",
+      "source_provider": "aws",
+      "usage_count_90d": 9,
+      "active_verified": true,
+      "risk_score": 30,
+      "severity": "MEDIUM",
+      "reasons": [
+        "escalation_path"
+      ]
+    },
+    {
+      "source_id": "user:dana",
+      "target_id": "role:dormant-admin",
+      "edge_type": "ASSIGNED_ROLE",
+      "source_provider": "aws",
+      "usage_count_90d": 240,
+      "active_verified": true,
+      "risk_score": 30,
+      "severity": "MEDIUM",
+      "reasons": [
+        "escalation_path"
+      ]
+    },
+    {
+      "source_id": "group:cycle-x",
+      "target_id": "group:cycle-y",
+      "edge_type": "MEMBER_OF",
+      "source_provider": "entra",
+      "usage_count_90d": 0,
+      "active_verified": false,
+      "risk_score": 0,
+      "severity": "LOW",
+      "reasons": []
+    },
+    {
+      "source_id": "group:cycle-y",
+      "target_id": "group:cycle-x",
+      "edge_type": "MEMBER_OF",
+      "source_provider": "entra",
+      "usage_count_90d": 0,
+      "active_verified": false,
+      "risk_score": 0,
+      "severity": "LOW",
+      "reasons": []
+    },
+    {
+      "source_id": "group:eng-readers",
+      "target_id": "role:reader",
+      "edge_type": "ASSIGNED_ROLE",
+      "source_provider": "entra",
+      "usage_count_90d": 0,
+      "active_verified": false,
+      "risk_score": 0,
+      "severity": "LOW",
+      "reasons": []
+    },
+    {
+      "source_id": "group:sandbox-devs",
+      "target_id": "role:iam-pass-escalator",
+      "edge_type": "ASSIGNED_ROLE",
+      "source_provider": "aws",
+      "usage_count_90d": 0,
+      "active_verified": false,
+      "risk_score": 0,
+      "severity": "LOW",
+      "reasons": []
+    },
+    {
+      "source_id": "group:sre-oncall",
+      "target_id": "role:s3-readonly",
+      "edge_type": "ASSIGNED_ROLE",
+      "source_provider": "aws",
+      "usage_count_90d": 0,
+      "active_verified": false,
+      "risk_score": 0,
+      "severity": "LOW",
+      "reasons": []
+    },
+    {
+      "source_id": "oauth:calendar-bot",
+      "target_id": "perm:calendar-read",
+      "edge_type": "HAS_OAUTH_SCOPE",
+      "source_provider": "entra",
+      "usage_count_90d": 84,
+      "active_verified": true,
+      "risk_score": 0,
+      "severity": "LOW",
+      "reasons": []
+    },
+    {
+      "source_id": "role:iam-pass-escalator",
+      "target_id": "perm:iam-passrole",
+      "edge_type": "GRANTS_PERMISSION",
+      "source_provider": "aws",
+      "usage_count_90d": 0,
+      "active_verified": false,
+      "risk_score": 0,
+      "severity": "LOW",
+      "reasons": []
+    },
+    {
+      "source_id": "role:iam-pass-escalator",
+      "target_id": "perm:lambda-create",
+      "edge_type": "GRANTS_PERMISSION",
+      "source_provider": "aws",
+      "usage_count_90d": 0,
+      "active_verified": false,
+      "risk_score": 0,
+      "severity": "LOW",
+      "reasons": []
+    },
+    {
+      "source_id": "role:reader",
+      "target_id": "perm:calendar-read",
+      "edge_type": "GRANTS_PERMISSION",
+      "source_provider": "entra",
+      "usage_count_90d": 0,
+      "active_verified": false,
+      "risk_score": 0,
+      "severity": "LOW",
+      "reasons": []
+    },
+    {
+      "source_id": "role:s3-readonly",
+      "target_id": "perm:s3-get",
+      "edge_type": "GRANTS_PERMISSION",
+      "source_provider": "aws",
+      "usage_count_90d": 0,
+      "active_verified": false,
+      "risk_score": 0,
+      "severity": "LOW",
+      "reasons": []
+    },
+    {
+      "source_id": "sp:active-metrics",
+      "target_id": "role:reader",
+      "edge_type": "ASSIGNED_ROLE",
+      "source_provider": "entra",
+      "usage_count_90d": 512,
+      "active_verified": true,
+      "risk_score": 0,
+      "severity": "LOW",
+      "reasons": []
+    },
+    {
+      "source_id": "user:alice",
+      "target_id": "group:eng-readers",
+      "edge_type": "MEMBER_OF",
+      "source_provider": "entra",
+      "usage_count_90d": 118,
+      "active_verified": true,
+      "risk_score": 0,
+      "severity": "LOW",
+      "reasons": []
+    },
+    {
+      "source_id": "user:carol",
+      "target_id": "group:cycle-x",
+      "edge_type": "MEMBER_OF",
+      "source_provider": "entra",
+      "usage_count_90d": 0,
+      "active_verified": false,
+      "risk_score": 0,
+      "severity": "LOW",
+      "reasons": []
+    },
+    {
+      "source_id": "user:dana",
+      "target_id": "group:sre-oncall",
+      "edge_type": "MEMBER_OF",
+      "source_provider": "aws",
+      "usage_count_90d": 240,
+      "active_verified": true,
+      "risk_score": 0,
+      "severity": "LOW",
+      "reasons": []
+    }
+  ]
+}
