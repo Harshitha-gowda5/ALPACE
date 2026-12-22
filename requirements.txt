@@ -1,0 +1,4 @@
+﻿networkx>=3.0
+# Optional (only if wiring real cloud executors in connectors/live_iam.py):
+# boto3>=1.34.0
+# requests>=2.31.0
